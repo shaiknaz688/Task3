@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>VibeVerse Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-icon">V</div>
+        <div>
+            <h2>VibeVerse</h2>
+            <span>FUN HUB</span>
+        </div>
+    </div>
+    <div class="profile">
+        <div class="avatar">
+            👨‍💻
+        </div>
+        <div>
+            <h4>Explorer</h4>
+            <span>Level 12</span>
+        </div>
+    </div>
+    <nav>
+        <p class="menu-title">MENU</p>
+        <a href="#dashboard" class="nav-item active">
+            <span>⌂</span>
+            Overview
+        </a>
+        <a href="#joke" class="nav-item">
+            <span>😂</span>
+            Joke Zone
+        </a>
+        <a href="#quiz" class="nav-item">
+            <span>🧠</span>
+            Quiz Arena
+        </a>
+        <a href="#gallery" class="nav-item">
+            <span>🖼️</span>
+            Gallery
+        </a>
+        <a href="#facts" class="nav-item">
+            <span>🎲</span>
+            Fun Facts
+        </a>
+        <p class="menu-title">OTHERS</p>
+        <a href="#achievements" class="nav-item">
+            <span>🏆</span>
+            Achievements
+        </a>
+        <button id="themeButton" class="nav-item theme-control">
+            <span>🌙</span>
+            Dark Mode
+        </button>
+    </nav>
+    <div class="sidebar-bottom">
+        <div class="mini-card">
+            <span>🔥</span>
+            <div>
+                <strong id="sideStreak">7 Day Streak</strong>
+                <small>Keep going!</small>
+            </div>
+        </div>
+    </div>
+</aside>
+<main class="main">
+    <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu">
+            ☰
+        </button>
+        <div class="search">
+            <span>⌕</span>
+            <input
+                type="text"
+                placeholder="Search activities..."
+                id="searchInput">
+        </div>
+        <div class="top-actions">
+            <button class="icon-button">
+                🔔
+                <span class="notification"></span>
+            </button>
+            <div class="top-profile">
+                <div class="small-avatar">
+                    👨‍💻
+                </div>
+                <div>
+                    <strong>Explorer</strong>
+                    <small>Member</small>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section id="dashboard" class="page-section">
+        <div class="welcome">
+            <div>
+                <p class="welcome-label">
+                    THURSDAY, AUGUST 26, 2026
+                </p>
+                <h1>
+                    Good Morning, Explorer 👋
+                </h1>
+                <p>
+                    Ready to challenge yourself today?
+                    Let's make it fun.
+                </p>
+            </div>
+            <button
+                class="primary-button"
+                onclick="scrollToSection('quiz')">
+                Start Challenge →
+            </button>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card purple">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        ⭐
+                    </div>
+                    <span class="growth">
+                        +12.5%
+                    </span>
+                </div>
+                <p>Total Points</p>
+                <h2 id="totalPoints">
+                    1240
+                </h2>
+                <div class="mini-progress">
+                    <div style="width: 72%"></div>
+                </div>
+                <small>
+                    760 points to next level
+                </small>
+            </div>
+            <div class="stat-card blue">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        🧠
+                    </div>
+                    <span class="growth">
+                        +8.2%
+                    </span>
+                </div>
+                <p>Quizzes Completed</p>
+                <h2 id="quizCount">
+                    87
+                </h2>
+                <div class="mini-progress">
+                    <div style="width: 64%"></div>
+                </div>
+                <small>
+                    Keep improving!
+                </small>
+            </div>
+            <div class="stat-card orange">
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        🔥
+                    </div>
+
+                    <span class="growth">
+                        Best: 12
+                    </span>
+
+                </div>
+
+                <p>Current Streak</p>
+
+                <h2>
+                    <span id="streak">7</span>
+                    <small>days</small>
+                </h2>
+
+                <div class="streak-dots">
+
+                    <i class="filled"></i>
+                    <i class="filled"></i>
+                    <i class="filled"></i>
+                    <i class="filled"></i>
+                    <i class="filled"></i>
+                    <i class="filled"></i>
+                    <i class="filled"></i>
+
+                </div>
+
+                <small>
+                    Don't break the streak!
+                </small>
+
+            </div>
+
+
+            <div class="stat-card green">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon">
+                        🏆
+                    </div>
+
+                    <span class="growth">
+                        +3
+                    </span>
+
+                </div>
+
+                <p>Achievements</p>
+
+                <h2 id="achievementCount">
+                    12
+                </h2>
+
+                <div class="mini-progress">
+
+                    <div style="width: 80%"></div>
+
+                </div>
+
+                <small>
+                    3 new this week
+                </small>
+
+            </div>
+
+        </div>
+        <div class="dashboard-grid">
+            <div class="dashboard-card challenge-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="section-tag">
+                            DAILY MISSION
+                        </span>
+
+                        <h2>
+                            🎯 Today's Challenge
+                        </h2>
+
+                    </div>
+
+                    <span class="points-badge">
+                        +100 XP
+                    </span>
+
+                </div>
+
+
+                <div class="challenge-body">
+
+                    <div class="challenge-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Become a Quiz Master
+                        </h3>
+
+                        <p>
+                            Complete today's quiz with
+                            at least 4 correct answers.
+                        </p>
+
+                        <div class="challenge-progress">
+
+                            <div class="progress-label">
+                                <span>Progress</span>
+                                <strong id="challengeProgressText">
+                                    0 / 5
+                                </strong>
+                            </div>
+
+                            <div class="large-progress">
+
+                                <div
+                                    id="challengeProgress"
+                                    style="width:0%">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="primary-button"
+                    onclick="scrollToSection('quiz')">
+
+                    Start Mission
+
+                </button>
+
+            </div>
+            <div id="joke" class="dashboard-card joke-dashboard">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="section-tag">
+                            RANDOM API
+                        </span>
+
+                        <h2>
+                            😂 Joke Zone
+                        </h2>
+
+                    </div>
+
+                    <span class="api-badge">
+                        LIVE API
+                    </span>
+
+                </div>
+
+
+                <div class="joke-display">
+
+                    <div class="big-emoji">
+                        😂
+                    </div>
+
+                    <p id="jokeText">
+                        Click below to fetch
+                        a random joke.
+                    </p>
+
+                    <span id="jokeType">
+                        Powered by Joke API
+                    </span>
+
+                </div>
+
+
+                <button
+                    id="jokeButton"
+                    class="secondary-button">
+
+                    ✨ Get New Joke
+
+                </button>
+
+            </div>
+
+        </div>
+        <div class="dashboard-grid lower-grid">
+            <div
+                id="quiz"
+                class="dashboard-card quiz-dashboard">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="section-tag">
+                            BRAIN TRAINING
+                        </span>
+
+                        <h2>
+                            🧠 Quiz Arena
+                        </h2>
+
+                    </div>
+
+                    <span id="quizCounter">
+                        1 / 5
+                    </span>
+
+                </div>
+
+
+                <div class="quiz-progress">
+
+                    <div id="quizProgress"></div>
+
+                </div>
+
+
+                <div class="question-area">
+
+                    <p id="quizQuestion">
+                        Loading question...
+                    </p>
+
+
+                    <div id="quizAnswers"
+                         class="quiz-answers">
+
+                    </div>
+
+                </div>
+
+
+                <div class="quiz-footer">
+
+                    <span id="currentScore">
+                        Score: 0
+                    </span>
+
+                    <button
+                        id="nextQuestion"
+                        class="primary-button">
+
+                        Next →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div
+                id="achievements"
+                class="dashboard-card achievements-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="section-tag">
+                            YOUR PROGRESS
+                        </span>
+
+                        <h2>
+                            🏆 Achievements
+                        </h2>
+
+                    </div>
+
+                    <a href="#">
+                        View all
+                    </a>
+
+                </div>
+
+
+                <div class="achievement-list">
+
+                    <div class="achievement">
+
+                        <div class="achievement-icon gold">
+                            🥇
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Quiz Starter
+                            </strong>
+
+                            <p>
+                                Complete your first quiz
+                            </p>
+
+                        </div>
+
+                        <span class="check">
+                            ✓
+                        </span>
+
+                    </div>
+
+
+                    <div class="achievement">
+
+                        <div class="achievement-icon purple-icon">
+                            ⚡
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Speed Demon
+                            </strong>
+
+                            <p>
+                                Answer 5 questions quickly
+                            </p>
+
+                        </div>
+
+                        <span class="check">
+                            ✓
+                        </span>
+
+                    </div>
+
+
+                    <div class="achievement">
+
+                        <div class="achievement-icon blue-icon">
+                            🔥
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                On Fire
+                            </strong>
+
+                            <p>
+                                Maintain a 7-day streak
+                            </p>
+
+                        </div>
+
+                        <span class="check">
+                            ✓
+                        </span>
+
+                    </div>
+
+
+                    <div class="achievement locked">
+
+                        <div class="achievement-icon gray">
+                            👑
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Quiz Legend
+                            </strong>
+
+                            <p>
+                                Score 5000 points
+                            </p>
+
+                        </div>
+
+                        <span>
+                            🔒
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <section id="gallery" class="gallery-section">
+
+            <div class="section-heading-inline">
+
+                <div>
+
+                    <span class="section-tag">
+                        EXPLORE
+                    </span>
+
+                    <h2>
+                        🖼️ Featured Gallery
+                    </h2>
+
+                </div>
+
+                <div class="carousel-controls">
+
+                    <button id="previousImage">
+                        ←
+                    </button>
+
+                    <button id="nextImage">
+                        →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="gallery-card">
+
+                <img
+                    id="galleryImage"
+                    src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=80"
+                    alt="Gallery">
+
+
+                <div class="gallery-overlay">
+
+                    <span>
+                        FEATURED
+                    </span>
+
+                    <h2 id="galleryTitle">
+                        Explore Beyond Limits
+                    </h2>
+
+                    <p id="galleryDescription">
+                        Discover amazing places,
+                        ideas and experiences.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="gallery-dots">
+
+                <i class="active"></i>
+                <i></i>
+                <i></i>
+                <i></i>
+
+            </div>
+
+        </section>
+        <section id="facts" class="fact-section">
+
+            <div class="fact-heading">
+
+                <div>
+
+                    <span class="section-tag">
+                        DID YOU KNOW?
+                    </span>
+
+                    <h2>
+                        🎲 Random Fact
+                    </h2>
+
+                </div>
+
+                <button
+                    id="factButton"
+                    class="secondary-button">
+
+                    Generate Fact
+
+                </button>
+
+            </div>
+
+
+            <div class="fact-content">
+
+                <div class="fact-number">
+                    #
+                </div>
+
+                <p id="factText">
+                    Your random fact will appear here.
+                </p>
+
+            </div>
+
+        </section>
+    </section>
+    <footer>
+
+        <div>
+            <strong>VibeVerse</strong>
+            <span> • Interactive Fun Dashboard</span>
+        </div>
+
+        <p>
+            Built with HTML • CSS • JavaScript
+        </p>
+
+    </footer>
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
